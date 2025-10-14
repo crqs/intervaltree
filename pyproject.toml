@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intervaltree"
+version = "3.2.0"
+description = "Editable interval tree data structure for Python 2 and 3"
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=2.7"
+license = {text = "Apache License, Version 2.0"}
+authors = [
+    {name = "Chaim Leib Halbert", email = "chaim.leib.halbert@gmail.com"},
+    {name = "Konstantin Tretyakov"},
+]
+keywords = ["interval-tree", "data-structure", "intervals", "tree"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 2",
+    "Programming Language :: Python :: 2.7",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.6",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Text Processing :: General",
+    "Topic :: Text Processing :: Linguistic",
+    "Topic :: Text Processing :: Markup",
+]
+dependencies = [
+    "sortedcontainers < 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/chaimleib/intervaltree"
+Download = "https://github.com/chaimleib/intervaltree/tarball/3.2.0"
+
+[tool.setuptools]
+zip-safe = true
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["intervaltree*"]
+
+[bdist_wheel]
+universal = true

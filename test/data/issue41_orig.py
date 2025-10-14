@@ -18,8 +18,7 @@ Node<961, depth=2, balance=0>
      Interval(1047, 1064, 1)
      Interval(1047, 1064, 2)
 """
-from intervaltree import IntervalTree, Interval
-from intervaltree.node import Node
+from intervaltree import IntervalTree, Interval, Node
 
 data = [
     (860, 917, 1),   #0
