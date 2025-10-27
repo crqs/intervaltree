@@ -15,8 +15,7 @@ Node<10.58, depth=3, balance=1>
     <:  Node<11.42, depth=1, balance=0>
          Interval(11.42, 16.42)
 """
-from intervaltree import IntervalTree, Interval
-from intervaltree.node import Node
+from intervaltree import IntervalTree, Interval, Node
 
 data = [
     (8.65, 13.65),  #0

@@ -226,9 +226,9 @@ def test_interval_null_interval_comparison_methods():
         ivn.le(iv0)
 
 
-def test_interval_interval_cmp():
+def test_interval_interval_comparison_operators():
     """
-    Test comparisons with other Intervals using __cmp__()
+    Test comparisons with other Intervals using rich comparison operators
     """
     iv0 = Interval(0, 10)
     iv1 = Interval(-10, -5)
@@ -241,29 +241,29 @@ def test_interval_interval_cmp():
     iv8 = Interval(10, 20)
     iv9 = Interval(15, 20)
 
-    assert iv0.__cmp__(iv0) == 0
-    assert iv0.__cmp__(iv1) == 1
-    assert iv0.__cmp__(iv2) == 1
-    assert iv0.__cmp__(iv3) == 1
-    assert iv0.__cmp__(iv4) == 1
-    assert iv0.__cmp__(iv5) == 1
-    assert iv0.__cmp__(iv6) == -1
-    assert iv0.__cmp__(iv7) == -1
-    assert iv0.__cmp__(iv8) == -1
-    assert iv0.__cmp__(iv9) == -1
+    assert not (iv0 < iv0) and not (iv0 > iv0)  # equal
+    assert iv0 > iv1
+    assert iv0 > iv2
+    assert iv0 > iv3
+    assert iv0 > iv4
+    assert iv0 > iv5
+    assert iv0 < iv6
+    assert iv0 < iv7
+    assert iv0 < iv8
+    assert iv0 < iv9
 
 
-def test_interval_int_cmp():
+def test_interval_int_comparison_operators():
     """
-    Test comparisons with ints using __cmp__()
+    Test comparisons with ints using rich comparison operators
     """
     iv = Interval(0, 10)
 
-    assert iv.__cmp__(-5) == 1
-    assert iv.__cmp__(0) == 1
-    assert iv.__cmp__(5) == -1
-    assert iv.__cmp__(10) == -1
-    assert iv.__cmp__(15) == -1
+    assert iv > -5
+    assert iv > 0
+    assert iv < 5
+    assert iv < 10
+    assert iv < 15
 
 
 def test_interval_sort_interval():
@@ -282,10 +282,10 @@ def test_interval_sort_interval():
 
     for iv in ivs:
         sort = sorted([base, iv])
-        assert sort[0].__cmp__(sort[1]) in (-1, 0)
+        assert sort[0] < sort[1] or sort[0] == sort[1]
 
         sort = sorted([iv, base])
-        assert sort[0].__cmp__(sort[1]) in (-1, 0)
+        assert sort[0] < sort[1] or sort[0] == sort[1]
 
 
 if __name__ == "__main__":
